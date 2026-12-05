@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UCBC - Cultes 2026-2027</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f4f6;
+      color: #1f2937;
+      padding: 20px;
+    }
+    .banner {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 24px;
+      background: #ffffff;
+      border-bottom: 2px solid #7f1d1d;
+    }
+    .badge {
+      min-width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: #7f1d1d;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+    .header-text h1 {
+      font-size: 22px;
+      color: #111827;
+      text-transform: uppercase;
+    }
+    .header-text p {
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #7f1d1d;
+    }
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .col-fr, .col-en {
+      padding: 24px;
+    }
+    .col-fr {
+      background: #6b1d2f;
+      color: #ffffff;
+      border-right: 1px solid rgba(255,255,255,0.25);
+    }
+    .col-en {
+      background: #581726;
+      color: #ffffff;
+    }
+    .label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.9;
+      margin-bottom: 8px;
+    }
+    .theme-main {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .theme-sub {
+      font-size: 18px;
+      line-height: 1.35;
+    }
+    .verse-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f9fafb;
+      border-top: 1px solid #e5e7eb;
+    }
+    .verse-box {
+      padding: 16px 24px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #374151;
+    }
+    .verse-box:first-child {
+      border-right: 1px solid #e5e7eb;
+    }
+    @media (max-width: 768px) {
+      .header { flex-direction: column; text-align: center; }
+      .columns, .verse-row { grid-template-columns: 1fr; }
+      .col-fr { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.25); }
+      .verse-box:first-child { border-right: none; border-bottom: 1px solid #e5e7eb; }
+    }
+  </style>
+</head>
+<body>
+  <section class="banner">
+    <header class="header">
+      <div class="badge">UCBC</div>
+      <div class="header-text">
+        <h1>Université Chrétienne Bilingue du Congo</h1>
+        <p>Cultes de l'Année Académique 2026-2027</p>
+      </div>
+    </header>
+
+    <div class="columns">
+      <div class="col-fr">
+        <div class="label">L'année de prière : Secouer les cieux</div>
+        <div class="theme-main">Parfumer pleinement le Trône de Grâce</div>
+        <div class="theme-sub">par le Nom de Jésus-Christ</div>
+      </div>
+
+      <div class="col-en">
+        <div class="label">The year of prayer : Shaking heaven</div>
+        <div class="theme-main">Filling the Throne of Grace with Fragrance</div>
+        <div class="theme-sub">in Jesus Christ's name</div>
+      </div>
+    </div>
+
+    <div class="verse-row">
+      <div class="verse-box">
+        <strong>Jérémie 33:3 :</strong> Appel à la prière et promesse de révélation de réalités grandes et cachées.
+      </div>
+      <div class="verse-box">
+        <strong>Jeremiah 33:3 :</strong> Invitation to call in prayer with the promise of revealing great and hidden things.
+      </div>
+    </div>
+  </section>
+</body>
+        </html>
+
