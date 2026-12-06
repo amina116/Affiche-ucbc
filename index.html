@@ -38,57 +38,43 @@
       max-width: 1180px;
       background-color: var(--white);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--burgundy-main);
       box-shadow: 0 14px 36px rgba(31, 36, 40, 0.14);
       overflow: hidden;
     }
 
-    /* En-tête supérieur : emblème à gauche + titre institutionnel */
     .banner-header {
       display: grid;
-      grid-template-columns: 110px 1fr;
-      align-items: center;
+      grid-template-columns: 130px 1fr;
+      align-items: stretch;
       background: linear-gradient(180deg, #ffffff 0%, #faf8f7 100%);
-      border-bottom: 3px solid var(--burgundy-main);
     }
 
-    .emblem-box {
-      height: 100%;
-      min-height: 104px;
+    .logo-box {
       background-color: var(--burgundy-dark);
-      color: var(--white);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 12px 8px;
-      text-align: center;
+      padding: 12px;
       border-right: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    .emblem-mark {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      line-height: 1.1;
-      border: 1.5px solid rgba(255, 255, 255, 0.65);
-      padding: 6px 8px;
-      margin-bottom: 6px;
-    }
-
-    .emblem-sub {
-      font-size: 0.65rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      opacity: 0.85;
+    .logo-box img {
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
     }
 
     .institution-box {
       padding: 16px 24px;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .institution-name {
-      font-size: clamp(1.05rem, 2.3vw, 1.85rem);
+      font-size: clamp(1.1rem, 2.4vw, 1.95rem);
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -97,20 +83,20 @@
     }
 
     .academic-year {
-      margin-top: 6px;
-      font-size: clamp(0.78rem, 1.3vw, 1rem);
+      margin-top: 8px;
+      font-size: clamp(0.82rem, 1.35vw, 1.05rem);
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ink);
     }
 
-    /* Bandeau central bilingue */
     .theme-band {
       display: grid;
       grid-template-columns: 1fr 1fr;
       background: linear-gradient(90deg, var(--burgundy-dark) 0%, var(--burgundy-main) 50%, var(--burgundy-dark) 100%);
       color: var(--white);
+      border-top: 1.5px solid var(--white);
     }
 
     .theme-col {
@@ -127,7 +113,7 @@
     }
 
     .theme-kicker {
-      font-size: clamp(0.72rem, 1.05vw, 0.88rem);
+      font-size: clamp(0.74rem, 1.08vw, 0.9rem);
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -135,20 +121,20 @@
     }
 
     .theme-title {
-      font-size: clamp(1.2rem, 2.2vw, 1.9rem);
+      font-size: clamp(1.25rem, 2.3vw, 1.95rem);
       font-weight: 800;
       line-height: 1.2;
       color: var(--white);
     }
 
     .theme-subtitle {
-      font-size: clamp(0.88rem, 1.3vw, 1.12rem);
+      font-size: clamp(0.92rem, 1.35vw, 1.15rem);
       font-weight: 500;
       font-style: italic;
       color: #f9ecef;
+      margin-top: 2px;
     }
 
-    /* Pied de bannière : versets bilingues */
     .scripture-band {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -157,10 +143,10 @@
     }
 
     .scripture-col {
-      padding: 18px 26px;
+      padding: 20px 26px;
       text-align: center;
-      font-size: clamp(0.82rem, 1.15vw, 0.98rem);
-      line-height: 1.45;
+      font-size: clamp(0.85rem, 1.2vw, 1rem);
+      line-height: 1.5;
       color: var(--ink);
     }
 
@@ -178,29 +164,25 @@
       color: var(--muted);
     }
 
-    /* Adaptation mobile */
     @media (max-width: 768px) {
       .banner-header {
         grid-template-columns: 1fr;
+        border-bottom: 3px solid var(--burgundy-main);
       }
 
-      .emblem-box {
-        min-height: auto;
-        flex-direction: row;
-        gap: 12px;
-        padding: 10px 16px;
+      .logo-box {
+        min-height: 90px;
         border-right: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        border-bottom: 1.5px solid rgba(255, 255, 255, 0.25);
       }
 
-      .emblem-mark {
-        margin-bottom: 0;
-        font-size: 1rem;
-        padding: 4px 8px;
+      .logo-box img {
+        max-height: 80px;
+        width: auto;
       }
 
       .institution-box {
-        padding: 14px 16px;
+        padding: 16px 18px;
       }
 
       .theme-band,
@@ -209,7 +191,7 @@
       }
 
       .theme-col {
-        padding: 20px 18px;
+        padding: 22px 18px;
       }
 
       .theme-col:first-child {
@@ -218,7 +200,7 @@
       }
 
       .scripture-col {
-        padding: 14px 18px;
+        padding: 18px;
       }
 
       .scripture-col:first-child {
@@ -231,9 +213,8 @@
 <body>
   <main class="banner" aria-label="Bannière des cultes UCBC 2026-2027">
     <header class="banner-header">
-      <div class="emblem-box">
-        <span class="emblem-mark">UCBC</span>
-        <span class="emblem-sub">Beni • RDC</span>
+      <div class="logo-box">
+        <img src="logo-ucbc.png" alt="Blason UCBC" />
       </div>
       <div class="institution-box">
         <h1 class="institution-name">Université Chrétienne Bilingue du Congo</h1>
@@ -257,11 +238,11 @@
     <footer class="scripture-band" aria-label="Références bibliques">
       <div class="scripture-col">
         <span class="scripture-ref">Jérémie 33:3 (LSG) :</span>
-        <span class="scripture-text">Appel à invoquer Dieu qui répond et révèle des réalités grandes et cachées.</span>
+        <span class="scripture-text">Invocation de Dieu qui répond et révèle des choses grandes et cachées inconnues.</span>
       </div>
       <div class="scripture-col">
         <span class="scripture-ref">Jeremiah 33:3 (NIV) :</span>
-        <span class="scripture-text">Call to God who answers and makes known great and unsearchable things.</span>
+        <span class="scripture-text">Calling on God who answers and reveals great and unsearchable things unknown.</span>
       </div>
     </footer>
   </main>
