@@ -1,145 +1,182 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UCBC - Cultes 2026-2027</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f3f4f6;
-      color: #1f2937;
-      padding: 20px;
-    }
-    .banner {
-      max-width: 1100px;
-      margin: 0 auto;
-      background: #ffffff;
-      border: 1px solid #d1d5db;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
-      overflow: hidden;
-    }
-    .header {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      padding: 18px 24px;
-      background: #ffffff;
-      border-bottom: 2px solid #7f1d1d;
-    }
-    .badge {
-      min-width: 76px;
-      height: 76px;
-      border-radius: 50%;
-      background: #7f1d1d;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 16px;
-      letter-spacing: 1px;
-    }
-    .header-text h1 {
-      font-size: 22px;
-      color: #111827;
-      text-transform: uppercase;
-    }
-    .header-text p {
-      margin-top: 4px;
-      font-size: 14px;
-      font-weight: bold;
-      color: #7f1d1d;
-    }
-    .columns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-    .col-fr, .col-en {
-      padding: 24px;
-    }
-    .col-fr {
-      background: #6b1d2f;
-      color: #ffffff;
-      border-right: 1px solid rgba(255,255,255,0.25);
-    }
-    .col-en {
-      background: #581726;
-      color: #ffffff;
-    }
-    .label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      opacity: 0.9;
-      margin-bottom: 8px;
-    }
-    .theme-main {
-      font-size: 24px;
-      font-weight: bold;
-      margin-bottom: 10px;
-    }
-    .theme-sub {
-      font-size: 18px;
-      line-height: 1.35;
-    }
-    .verse-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #f9fafb;
-      border-top: 1px solid #e5e7eb;
-    }
-    .verse-box {
-      padding: 16px 24px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #374151;
-    }
-    .verse-box:first-child {
-      border-right: 1px solid #e5e7eb;
-    }
-    @media (max-width: 768px) {
-      .header { flex-direction: column; text-align: center; }
-      .columns, .verse-row { grid-template-columns: 1fr; }
-      .col-fr { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.25); }
-      .verse-box:first-child { border-right: none; border-bottom: 1px solid #e5e7eb; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Affiche bilingue UCBC — Année de prière 2026–2027">
+<title>UCBC — Année de prière 2026–2027</title>
+<style>
+  :root {
+    --navy: #101b32;
+    --navy-2: #172640;
+    --burgundy: #6f243b;
+    --gold: #d9b979;
+    --ivory: #fff8eb;
+    --muted: #e8dcc6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #e9e6e0; }
+  body {
+    font-family: "Aptos", "Arial", sans-serif;
+    color: var(--ivory);
+    padding: 24px;
+  }
+  .toolbar {
+    max-width: 1400px; margin: 0 auto 16px; display: flex; gap: 12px;
+    justify-content: flex-end; flex-wrap: wrap;
+  }
+  .toolbar button {
+    border: 0; border-radius: 6px; padding: 10px 16px; font-weight: 700;
+    cursor: pointer; background: var(--navy); color: white;
+  }
+  .poster {
+    width: min(100%, 1400px); aspect-ratio: 3.2 / 1; min-height: 300px;
+    margin: 0 auto; overflow: hidden; position: relative;
+    background:
+      radial-gradient(ellipse at 50% 4%, rgba(217,185,121,.22), transparent 42%),
+      linear-gradient(115deg, var(--navy), #111a2c 52%, var(--navy-2));
+    border: 1px solid rgba(217,185,121,.7);
+    box-shadow: 0 18px 50px rgba(10,18,30,.25);
+    display: grid; grid-template-rows: 22% 54% 24%;
+  }
+  .poster::before, .poster::after {
+    content: ""; position: absolute; pointer-events: none; inset: 12px;
+    border: 1px solid rgba(217,185,121,.28);
+  }
+  .poster::after { inset: 18px; border-color: rgba(255,248,235,.08); }
+  .header {
+    position: relative; z-index: 1; display: grid;
+    grid-template-columns: 76px 1fr 76px; align-items: center;
+    gap: 18px; padding: 18px 5.5% 8px;
+    border-bottom: 1px solid rgba(217,185,121,.35);
+  }
+  .logo-placeholder {
+    width: 70px; height: 70px; border: 1px solid var(--gold); border-radius: 50%;
+    display: grid; place-items: center; text-align: center; color: var(--gold);
+    font-size: 10px; font-weight: 800; line-height: 1.2; padding: 8px;
+  }
+  .header-copy { text-align: center; }
+  .university {
+    margin: 0; color: var(--gold); font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(14px, 2.15vw, 30px); letter-spacing: .07em; font-weight: 700;
+  }
+  .academic {
+    margin: 8px 0 0; font-size: clamp(9px, 1vw, 14px); letter-spacing: .16em;
+    font-weight: 700; color: var(--muted);
+  }
+  .year-mark { text-align: right; color: var(--gold); font-size: 12px; font-weight: 800; }
+  .main {
+    position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 16px 5.5%; gap: 4%;
+  }
+  .main::before {
+    content: ""; position: absolute; left: 50%; top: 14%; bottom: 14%;
+    width: 1px; background: linear-gradient(transparent, rgba(217,185,121,.5), transparent);
+  }
+  .language { text-align: center; min-width: 0; }
+  .eyebrow {
+    margin: 0 0 10px; color: var(--gold); font-size: clamp(9px, .95vw, 13px);
+    font-weight: 800; letter-spacing: .18em;
+  }
+  .theme {
+    margin: 0; font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(25px, 4.2vw, 58px); line-height: 1.02;
+    font-weight: 700; color: var(--ivory); text-shadow: 0 2px 18px rgba(0,0,0,.25);
+  }
+  .subtitle {
+    margin: 12px auto 0; max-width: 560px; color: var(--gold);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(13px, 1.75vw, 24px); line-height: 1.2; font-style: italic;
+  }
+  .in-name {
+    margin: 10px 0 0; color: var(--muted); font-size: clamp(10px, 1.05vw, 14px);
+    font-weight: 600;
+  }
+  .scripture {
+    position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4%; align-items: center; padding: 12px 5.5% 18px;
+    background: linear-gradient(90deg, rgba(111,36,59,.85), rgba(111,36,59,.65));
+    border-top: 1px solid rgba(217,185,121,.45);
+  }
+  .verse { text-align: center; min-width: 0; }
+  .verse-ref {
+    margin: 0 0 6px; color: var(--gold); font-weight: 800;
+    font-size: clamp(10px, 1.1vw, 15px); letter-spacing: .04em;
+  }
+  .verse-text {
+    margin: 0; color: var(--ivory); font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(10px, 1.15vw, 16px); line-height: 1.35; font-style: italic;
+  }
+  .verse + .verse { border-left: 1px solid rgba(217,185,121,.35); padding-left: 4%; }
+  @media (max-width: 760px) {
+    body { padding: 10px; }
+    .poster { aspect-ratio: auto; min-height: 0; grid-template-rows: auto auto auto; }
+    .header { grid-template-columns: 48px 1fr 36px; gap: 8px; padding: 22px 6% 14px; }
+    .logo-placeholder { width: 44px; height: 44px; font-size: 7px; }
+    .year-mark { font-size: 9px; }
+    .main { padding: 24px 6%; gap: 5%; }
+    .theme { font-size: clamp(23px, 5.5vw, 40px); }
+    .subtitle { font-size: clamp(12px, 3vw, 18px); }
+    .scripture { padding: 16px 6% 22px; gap: 5%; }
+    .verse-text { font-size: clamp(10px, 2.2vw, 13px); }
+  }
+  @media (max-width: 480px) {
+    .main { grid-template-columns: 1fr; gap: 22px; }
+    .main::before { left: 12%; right: 12%; top: 50%; bottom: auto; width: auto; height: 1px; }
+    .scripture { grid-template-columns: 1fr; gap: 14px; }
+    .verse + .verse { border-left: 0; border-top: 1px solid rgba(217,185,121,.35); padding: 12px 0 0; }
+    .academic { letter-spacing: .08em; }
+  }
+  @page { size: landscape; margin: 0; }
+  @media print {
+    html, body { background: white; padding: 0; }
+    .toolbar { display: none; }
+    .poster { width: 100%; max-width: none; aspect-ratio: 3.2 / 1; min-height: 0; box-shadow: none; border: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
 </head>
 <body>
-  <section class="banner">
+  <div class="toolbar" aria-label="Actions d'affiche">
+    <button type="button" onclick="window.print()">Imprimer / Exporter en PDF</button>
+  </div>
+
+  <main class="poster" aria-label="Affiche UCBC, année de prière 2026–2027">
     <header class="header">
-      <div class="badge">UCBC</div>
-      <div class="header-text">
-        <h1>Université Chrétienne Bilingue du Congo</h1>
-        <p>Cultes de l'Année Académique 2026-2027</p>
+      <div class="logo-placeholder" aria-label="Emplacement du logo officiel UCBC">LOGO<br>UCBC</div>
+      <div class="header-copy">
+        <h1 class="university">UNIVERSITÉ CHRÉTIENNE BILINGUE DU CONGO</h1>
+        <p class="academic">CULTES DE L’ANNÉE ACADÉMIQUE 2026–2027</p>
       </div>
+      <div class="year-mark">2026<br>—<br>2027</div>
     </header>
 
-    <div class="columns">
-      <div class="col-fr">
-        <div class="label">L'année de prière : Secouer les cieux</div>
-        <div class="theme-main">Parfumer pleinement le Trône de Grâce</div>
-        <div class="theme-sub">par le Nom de Jésus-Christ</div>
+    <section class="main" aria-label="Thème de l'année">
+      <div class="language" lang="fr">
+        <p class="eyebrow">L’ANNÉE DE PRIÈRE</p>
+        <h2 class="theme">Secouer<br>les Cieux</h2>
+        <p class="subtitle">Parfumer pleinement<br>le Trône de Grâce</p>
+        <p class="in-name">Au Nom de Jésus-Christ.</p>
       </div>
+      <div class="language" lang="en">
+        <p class="eyebrow">THE YEAR OF PRAYER</p>
+        <h2 class="theme">Shaking<br>Heaven</h2>
+        <p class="subtitle">Filling the Throne of Grace<br>with Fragrance</p>
+        <p class="in-name">In Jesus Christ’s name.</p>
+      </div>
+    </section>
 
-      <div class="col-en">
-        <div class="label">The year of prayer : Shaking heaven</div>
-        <div class="theme-main">Filling the Throne of Grace with Fragrance</div>
-        <div class="theme-sub">in Jesus Christ's name</div>
+    <footer class="scripture" aria-label="Références bibliques">
+      <div class="verse" lang="fr">
+        <p class="verse-ref">Jérémie 33:3 LSG</p>
+        <p class="verse-text">« Invoque-moi, et je te répondrai; Je t'annoncerai de grandes choses, des choses cachées, que tu ne connais pas. »</p>
       </div>
-    </div>
-
-    <div class="verse-row">
-      <div class="verse-box">
-        <strong>Jérémie 33:3 :</strong> Appel à la prière et promesse de révélation de réalités grandes et cachées.
+      <div class="verse" lang="en">
+        <p class="verse-ref">Jeremiah 33:3 NIV</p>
+        <p class="verse-text">“Call to me and I will answer you and tell you great and unsearchable things you do not know.”</p>
       </div>
-      <div class="verse-box">
-        <strong>Jeremiah 33:3 :</strong> Invitation to call in prayer with the promise of revealing great and hidden things.
-      </div>
-    </div>
-  </section>
+    </footer>
+  </main>
 </body>
-        </html>
+</html>
+
 
